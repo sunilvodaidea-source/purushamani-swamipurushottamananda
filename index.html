@@ -181,40 +181,6 @@ function logoutAdmin() {
   render();
 }
 
-async function addNewSong() {
-  const name = document.getElementById("songName").value.trim();
-  const url = document.getElementById("songUrl").value.trim();
-  if (!name || !url) return alert("ಹಾಡಿನ ಹೆಸರು ಮತ್ತು URL ಎರಡನ್ನೂ ಹಾಕಿ.");
-  if (!/^https?:\/\//i.test(url)) return alert("ಸರಿಯಾದ Audio URL ಹಾಕಿ.");
-  const button = document.querySelector('#adminPanel button');
-  button.disabled = true;
-  try {
-    if (!window.db || !window.addDoc || !window.collection) throw new Error("Firebase ಇನ್ನೂ ಸಂಪರ್ಕವಾಗಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.");
-    const ref = await window.addDoc(window.collection(window.db, "posts"), {
-      name, url, type: "Audio", createdAt: new Date()
-    });
-    songs.push({ id: ref.id, name, url, type: "Audio" });
-    document.getElementById("songName").value = "";
-    document.getElementById("songUrl").value = "";
-    render();
-    document.getElementById("loginMsg").textContent = "✅ ಹಾಡು Firebase ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.";
-  } catch (err) { alert("ಹಾಡು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: " + err.message); console.error(err); }
-  finally { button.disabled = false; }
-}
-
-async function deleteSong(id) {
-  const song = songs.find(item => String(item.id) === String(id));
-  if (!song || !confirm("ಈ ಹಾಡನ್ನು Delete ಮಾಡಲಾ?")) return;
-  try {
-    if (song.id !== "default-mega-track") {
-      if (!window.db || !window.deleteDoc || !window.doc) throw new Error("Firebase ಸಂಪರ್ಕವಾಗಿಲ್ಲ.");
-      await window.deleteDoc(window.doc(window.db, "posts", song.id));
-    }
-    songs = songs.filter(item => String(item.id) !== String(id));
-    render();
-  } catch (err) { alert("Delete ಆಗಲಿಲ್ಲ: " + err.message); console.error(err); }
-}
-
 async function editSong(id) {
   const song = songs.find(item => String(item.id) === String(id));
   if (!song) return;
@@ -241,17 +207,9 @@ async function loadSongs() {
       return { id: item.id, name: data.name || "ಹೆಸರಿಲ್ಲದ ಆಡಿಯೋ", type: data.type || "Audio", url: data.url || "" };
     });
     // Ensure the MEGA link supplied for the first track is present in Firestore.
-    if (!songs.some(item => item.url === MEGA_DEFAULT_URL)) {
-      const ref = await window.addDoc(window.collection(window.db, "posts"), {
-        name: "ಸ್ವಾಮಿ ಪುರುಷೋತ್ತಮಾನಂದ ಪ್ರವಚನ - 1",
-        url: MEGA_DEFAULT_URL,
-        type: "Audio",
-        createdAt: new Date()
-      });
-      songs.unshift({ id: ref.id, name: "ಸ್ವಾಮಿ ಪುರುಷೋತ್ತಮಾನಂದ ಪ್ರವಚನ - 1", type: "Audio", url: MEGA_DEFAULT_URL });
-    }
+    
     render();
-    document.getElementById("status").textContent = " ಚಿನ್ವತ (ಸುನಿಲ್) ";
+    document.getElementById("status").textContent = "ಚಿನ್ವತ (ಸುನಿಲ್)";
   } catch (err) {
     document.getElementById("status").textContent = "⚠️ Firebase ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ";
     console.error("loadSongs error:", err);
