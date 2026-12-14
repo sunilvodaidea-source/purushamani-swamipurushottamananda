@@ -161,16 +161,12 @@ function openSong(id) {
   if (song?.url) window.open(song.url, "_blank", "noopener,noreferrer");
 }
 
-function showAdminLogin() {
-  const key = prompt("Admin Password");
-  if (key === ADMIN_KEY) {
-    isAdmin = true;
-    const btn = document.getElementById("adminKeyBtn");
-    btn.textContent = "🚪"; btn.onclick = logoutAdmin;
-    document.getElementById("adminPanel").style.display = "block";
-    document.getElementById("loginMsg").textContent = "✅ Admin Login ಯಶಸ್ವಿ";
-    render();
-  } else if (key !== null) alert("❌ Wrong Password");
+async function showAdminLogin() {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    alert("Login Error: " + err.message);
+  }
 }
 
 function logoutAdmin() {
