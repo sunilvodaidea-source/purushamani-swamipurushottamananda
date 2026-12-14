@@ -176,7 +176,7 @@ function showAdminLogin() {
 function logoutAdmin() {
   isAdmin = false;
   document.getElementById("adminPanel").style.display = "none";
-  const btn = document.getElementById("adminKeyBtn");
+  
   btn.textContent = "🔑"; btn.onclick = showAdminLogin;
   render();
 }
