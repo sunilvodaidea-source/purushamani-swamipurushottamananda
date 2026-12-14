@@ -169,12 +169,8 @@ async function showAdminLogin() {
   }
 }
 
-function logoutAdmin() {
-  isAdmin = false;
-  document.getElementById("adminPanel").style.display = "none";
-  
-  btn.textContent = "🔑"; btn.onclick = showAdminLogin;
-  render();
+async function logoutAdmin() {
+  await signOut(auth);
 }
 
 async function editSong(id) {
