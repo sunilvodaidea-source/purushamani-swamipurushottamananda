@@ -264,6 +264,29 @@ window.deleteDoc = deleteDoc;
 window.doc = doc;
 window.updateDoc = updateDoc;
 document.getElementById("status").textContent = "✅ Firebase Connected";
+ ocument.getElementById("loginMsg").textContent =
+      "✅ Admin : " + user.email;
+
+    const btn = document.getElementById("adminKeyBtn");
+    btn.textContent = "🚪";
+    btn.onclick = logoutAdmin;
+
+    render();
+
+  } else {
+
+    isAdmin = false;
+
+    document.getElementById("adminPanel").style.display = "none";
+
+    const btn = document.getElementById("adminKeyBtn");
+    btn.textContent = "🔑";
+    btn.onclick = showAdminLogin;
+
+    render();
+  }
+
+});
 window.loadSongs?.();
 </script>
 </body>
