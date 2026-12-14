@@ -163,14 +163,69 @@ function openSong(id) {
 
 async function showAdminLogin() {
   try {
-    await signInWithPopup(auth, provider);
+    if (!window.auth || !window.provider || !window.signInWithPopup) {
+      throw new Error("Firebase Auth ಇನ್ನೂ ಸಿದ್ಧವಾಗಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.");
+    }
+    await window.signInWithPopup(window.auth, window.provider);
   } catch (err) {
     alert("Login Error: " + err.message);
+    console.error("Admin login error:", err);
   }
 }
 
 async function logoutAdmin() {
-  await signOut(auth);
+  try {
+    if (!window.auth || !window.signOut) throw new Error("Firebase Auth ಸಂಪರ್ಕವಾಗಿಲ್ಲ.");
+    await window.signOut(window.auth);
+  } catch (err) {
+    alert("Logout Error: " + err.message);
+    console.error("Admin logout error:", err);
+  }
+}
+
+async function addNewSong() {
+  if (!isAdmin) return alert("Admin Login ಅಗತ್ಯವಿದೆ.");
+  const name = document.getElementById("songName").value.trim();
+  const url = document.getElementById("songUrl").value.trim();
+
+  if (!name || !url) return alert("ಹಾಡಿನ ಹೆಸರು ಮತ್ತು Audio URL ಎರಡನ್ನೂ ನಮೂದಿಸಿ.");
+
+  try {
+    if (!window.db || !window.collection || !window.addDoc) {
+      throw new Error("Firebase ಸಂಪರ್ಕವಾಗಿಲ್ಲ.");
+    }
+    await window.addDoc(window.collection(window.db, "posts"), {
+      name,
+      type: "Audio",
+      url,
+      createdAt: Date.now()
+    });
+    document.getElementById("songName").value = "";
+    document.getElementById("songUrl").value = "";
+    document.getElementById("loginMsg").textContent = "✅ ಆಡಿಯೋ ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ.";
+    await loadSongs();
+  } catch (err) {
+    alert("ಆಡಿಯೋ ಸೇರಿಸಲಾಗಲಿಲ್ಲ: " + err.message);
+    console.error("addNewSong error:", err);
+  }
+}
+
+async function deleteSong(id) {
+  if (!isAdmin) return alert("Admin Login ಅಗತ್ಯವಿದೆ.");
+  const song = songs.find(item => String(item.id) === String(id));
+  if (!song) return;
+  if (!confirm('"' + song.name + '" ಅಳಿಸಬೇಕೇ?')) return;
+
+  try {
+    if (!window.db || !window.doc || !window.deleteDoc) {
+      throw new Error("Firebase ಸಂಪರ್ಕವಾಗಿಲ್ಲ.");
+    }
+    await window.deleteDoc(window.doc(window.db, "posts", id));
+    await loadSongs();
+  } catch (err) {
+    alert("ಆಡಿಯೋ ಅಳಿಸಲಾಗಲಿಲ್ಲ: " + err.message);
+    console.error("deleteSong error:", err);
+  }
 }
 
 async function editSong(id) {
@@ -254,6 +309,13 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
  const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
+
+// Make Firebase Auth functions available to the page's regular script.
+window.auth = auth;
+window.provider = provider;
+window.signInWithPopup = signInWithPopup;
+window.signOut = signOut;
+
 const ADMIN_UID = "oL151HsTG5fUCo6fvZVk7MSq7Wg2";
 const db = getFirestore(app);
 window.db = db;
