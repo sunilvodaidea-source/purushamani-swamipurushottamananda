@@ -264,30 +264,39 @@ window.deleteDoc = deleteDoc;
 window.doc = doc;
 window.updateDoc = updateDoc;
 document.getElementById("status").textContent = "✅ Firebase Connected";
- ocument.getElementById("loginMsg").textContent =
+onAuthStateChanged(auth, (user) => {
+
+  let btn = document.getElementById("adminKeyBtn");
+
+  if (user && user.uid === ADMIN_UID) {
+
+    isAdmin = true;
+
+    document.getElementById("adminPanel").style.display = "block";
+
+    document.getElementById("loginMsg").textContent =
       "✅ Admin : " + user.email;
 
-    const btn = document.getElementById("adminKeyBtn");
     btn.textContent = "🚪";
     btn.onclick = logoutAdmin;
 
-    render();
-
-   
+  } else {
 
     isAdmin = false;
 
     document.getElementById("adminPanel").style.display = "none";
 
-    const btn = document.getElementById("adminKeyBtn");
     btn.textContent = "🔑";
     btn.onclick = showAdminLogin;
 
-    render();
   }
 
+  render();
+
 });
+
 window.loadSongs?.();
+
 </script>
 </body>
 </html>
