@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://purushamani-swamipurushottamananda.vercel.app/sitemap.xml
