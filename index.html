@@ -229,16 +229,29 @@ render();
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
- import {
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+
+import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
   onAuthStateChanged,
   signOut
-} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+}
+from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
-import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc }
-  from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  deleteDoc,
+  doc,
+  updateDoc
+}
+from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js"; 
+
 const firebaseConfig = {
   apiKey:  "AIzaSyACVCms0iow2G28SCRGGbdpnOhyWUyIJNI",
   authDomain: "purushamani-36012.firebaseapp.com",
