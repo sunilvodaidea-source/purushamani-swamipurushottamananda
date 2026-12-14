@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swami Purushottamananda </title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#fff7ed}
+header{background:#ea580c;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+header .left{font-size:22px;font-weight:800}
+header .left span{font-size:13px;font-weight:400;display:block}
+.hero{max-width:900px;margin:20px auto;background:#fff;border-radius:18px;padding:22px;display:flex;gap:20px;align-items:center;box-shadow:0 4px 14px #0001}
+.hero img{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid #f59e0b}
+.hero h1{font-size:26px}
+.hero .sub{color:#ea580c;font-weight:700}
+.now{max-width:900px;margin:auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #0001}
+audio{width:100%;margin:12px 0}
+.list{max-width:900px;margin:18px auto;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 4px 14px #0001}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eee;flex-wrap:wrap;gap:8px}
+.row b{font-size:16px}.row span{font-size:13px;color:#999}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{border:none;padding:7px 14px;border-radius:20px;cursor:pointer;font-weight:700}
+.btn-play{border:1.5px solid #ea580c;color:#ea580c;background:#fff}
+.btn-add{background:#f3f4f6}.btn-add.done{background:#dcfce7;color:#15803d}
+.btn-edit{background:#dbeafe;color:#1d4ed8}.btn-del{background:#fee2e2;color:#dc2626}
+.adminBox{max-width:900px;margin:15px auto;background:#fffbeb;border:1.5px dashed #f59e0b;border-radius:16px;padding:16px;text-align:center;margin-bottom:30px}
+.adminBox input{padding:10px;margin:6px;border-radius:9px;border:1px solid #ddd;width:220px}
+.adminBox button{background:#92400e;color:#fff}
+#adminPanel{display:none}
+ .mega-frame{width:100%;min-height:180px}
+@media(max-width:600px){.hero{margin:12px;padding:16px;gap:12px}.hero img{width:100px;height:100px}.hero h1{font-size:20px}.now,.list,.adminBox{margin:12px;padding:14px}.adminBox input{width:90%}}
+</style>
+</head>
+<body>
+<header><div class="left">ಪುರುಷ ಮಣಿ <span>ಸ್ವಾಮಿ ಪುರುಷೋತ್ತಮಾನಂದರ ಪ್ರವಚನಗಳು   </span></div><div></div>
+</header>
+
+<button id="adminKeyBtn"
+onclick="showAdminLogin()"
+style="
+position:fixed;
+top:15px;
+right:15px;
+border:none;
+background:none;
+font-size:22px;
+cursor:pointer;">
+🔑
+</button>
+
+<div class="hero">
+  <img src="data:image/jpeg;base64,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">
+  <div>
+    <h1>ಸ್ವಾಮಿ ಪುರುಷೋತ್ತಮಾನಂದ</h1>
+    <div class="sub">Swami Purushottamananda</div>
+    <p>ಪ್ರವಚನಗಳು <span id="total">1</span> Tracks</p>
+    <p id="status" style="color:green;font-size:13px">Connecting...</p>
+  </div>
+</div>
+
+<div class="now">
+  <h3>🎵 Now Playing - <span id="nowTitle">ಪ್ರವಚನ  ಸೆಲೆಕ್ಟ್ ಮಾಡಿ</span></h3>
+  <audio id="player" controls style="display:none"></audio>
+  <div id="megaPlayerWrap" style="display:none;margin-top:12px">
+    <iframe id="megaPlayer" title="MEGA Audio Player" width="100%" height="180"
+      frameborder="0" allow="autoplay; encrypted-media" allowfullscreen
+      style="border:0;border-radius:10px;background:#111"></iframe>
+  </div>
+  <p id="playerHelp" style="font-size:13px;color:#777;margin-top:8px">ಹಾಡನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಕೆಳಗಿನ Play ಒತ್ತಿ.</p>
+</div>
+
+<div class="list">
+  <h3>🎧 Audio Tracks</h3>
+  <div id="list"></div>
+</div>
+
+<div id="adminPanel" class="adminBox">
+  <h3>➕ ಹೊಸ ಸೇರ್ಪಡೆ</h3>
+  <input id="songName" type="text" placeholder="ಹಾಡಿನ ಹೆಸರು">
+  <input id="songUrl" type="url" placeholder="Audio URL (MEGA Link)" style="width:min(320px,90%)">
+  <button onclick="addNewSong()">Add Song</button>
+  <p id="loginMsg" style="margin-top:8px;color:green"></p>
+</div>
+
+<script>
+let isAdmin = false;
+const ADMIN_KEY = "oL151HsTG5fUCo6fvZVk7MSq7Wg2";
+const MEGA_DEFAULT_URL = "https://mega.nz/file/FURDFAKa#wjw-uDc6nbMhkgef8k7IH7cN3iwGi0-bbubWmzNYzC0";
+let songs = [{
+  id: "default-mega-track",
+  name: "ಸ್ವಾಮಿ ಪುರುಷೋತ್ತಮಾನಂದ ಪ್ರವಚನ - 1",
+  type: "Audio",
+  url: MEGA_DEFAULT_URL
+}];
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[ch]);
+}
+
+function render() {
+  document.getElementById("total").textContent = songs.length;
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  if (!songs.length) {
+    list.innerHTML = '<p style="padding:14px;color:#777">ಇನ್ನೂ ಯಾವುದೇ ಆಡಿಯೋ ಸೇರಿಸಿಲ್ಲ.</p>';
+    return;
+  }
+  songs.forEach((song, index) => {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `
+      <div><b>${index + 1}. ${escapeHtml(song.name)}</b><br><span>${escapeHtml(song.type || "Audio")}</span></div>
+      <div class="btns">
+        <button class="btn-play" data-action="play" data-id="${escapeHtml(song.id)}">▶ Play</button>
+        <button class="btn-play" data-action="open" data-id="${escapeHtml(song.id)}">🔗 Open</button>
+        ${isAdmin ? `<button class="btn-edit" data-action="edit" data-id="${escapeHtml(song.id)}">✏️ Edit</button>
+        <button class="btn-del" data-action="delete" data-id="${escapeHtml(song.id)}">🗑 Delete</button>` : ""}
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+function getMegaEmbedUrl(url) {
+  try {
+    const u = new URL(url);
+    if (!/(^|\.)mega\.nz$/i.test(u.hostname)) return null;
+    const match = u.pathname.match(/^\/(?:file|embed)\/([^/]+)/);
+    const key = u.hash.replace(/^#/, "");
+    if (!match || !key) return null;
+    return `https://mega.nz/embed/${match[1]}#${key}`;
+  } catch (e) { return null; }
+}
+
+function playSong(id) {
+  const song = songs.find(item => String(item.id) === String(id));
+  if (!song || !song.url) return alert("ಆಡಿಯೋ ಲಿಂಕ್ ಲಭ್ಯವಿಲ್ಲ.");
+  document.getElementById("nowTitle").textContent = song.name;
+  const audio = document.getElementById("player");
+  const megaWrap = document.getElementById("megaPlayerWrap");
+  const megaFrame = document.getElementById("megaPlayer");
+  const megaUrl = getMegaEmbedUrl(song.url);
+  if (megaUrl) {
+    audio.pause(); audio.removeAttribute("src"); audio.load(); audio.style.display = "none";
+    megaFrame.src = megaUrl;
+    megaWrap.style.display = "block";
+    document.getElementById("playerHelp").textContent = "MEGA Player ಒಳಗೆ ▶ Play ಒತ್ತಿ ಆಡಿಯೋ ಕೇಳಿ.";
+  } else {
+    megaFrame.src = "about:blank"; megaWrap.style.display = "none";
+    audio.style.display = "block"; audio.src = song.url;
+    audio.play().catch(() => {
+      document.getElementById("playerHelp").textContent = "ಈ ಲಿಂಕ್ ನೇರ MP3 ಆಗಿರದಿದ್ದರೆ Open ಬಟನ್ ಬಳಸಿ.";
+    });
+  }
+}
+
+function openSong(id) {
+  const song = songs.find(item => String(item.id) === String(id));
+  if (song?.url) window.open(song.url, "_blank", "noopener,noreferrer");
+}
+
+function showAdminLogin() {
+  const key = prompt("Admin Password");
+  if (key === ADMIN_KEY) {
+    isAdmin = true;
+    const btn = document.getElementById("adminKeyBtn");
+    btn.textContent = "🚪"; btn.onclick = logoutAdmin;
+    document.getElementById("adminPanel").style.display = "block";
+    document.getElementById("loginMsg").textContent = "✅ Admin Login ಯಶಸ್ವಿ";
+    render();
+  } else if (key !== null) alert("❌ Wrong Password");
+}
+
+function logoutAdmin() {
+  isAdmin = false;
+  document.getElementById("adminPanel").style.display = "none";
+  const btn = document.getElementById("adminKeyBtn");
+  btn.textContent = "🔑"; btn.onclick = showAdminLogin;
+  render();
+}
+
+async function addNewSong() {
+  const name = document.getElementById("songName").value.trim();
+  const url = document.getElementById("songUrl").value.trim();
+  if (!name || !url) return alert("ಹಾಡಿನ ಹೆಸರು ಮತ್ತು URL ಎರಡನ್ನೂ ಹಾಕಿ.");
+  if (!/^https?:\/\//i.test(url)) return alert("ಸರಿಯಾದ Audio URL ಹಾಕಿ.");
+  const button = document.querySelector('#adminPanel button');
+  button.disabled = true;
+  try {
+    if (!window.db || !window.addDoc || !window.collection) throw new Error("Firebase ಇನ್ನೂ ಸಂಪರ್ಕವಾಗಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.");
+    const ref = await window.addDoc(window.collection(window.db, "posts"), {
+      name, url, type: "Audio", createdAt: new Date()
+    });
+    songs.push({ id: ref.id, name, url, type: "Audio" });
+    document.getElementById("songName").value = "";
+    document.getElementById("songUrl").value = "";
+    render();
+    document.getElementById("loginMsg").textContent = "✅ ಹಾಡು Firebase ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.";
+  } catch (err) { alert("ಹಾಡು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: " + err.message); console.error(err); }
+  finally { button.disabled = false; }
+}
+
+async function deleteSong(id) {
+  const song = songs.find(item => String(item.id) === String(id));
+  if (!song || !confirm("ಈ ಹಾಡನ್ನು Delete ಮಾಡಲಾ?")) return;
+  try {
+    if (song.id !== "default-mega-track") {
+      if (!window.db || !window.deleteDoc || !window.doc) throw new Error("Firebase ಸಂಪರ್ಕವಾಗಿಲ್ಲ.");
+      await window.deleteDoc(window.doc(window.db, "posts", song.id));
+    }
+    songs = songs.filter(item => String(item.id) !== String(id));
+    render();
+  } catch (err) { alert("Delete ಆಗಲಿಲ್ಲ: " + err.message); console.error(err); }
+}
+
+async function editSong(id) {
+  const song = songs.find(item => String(item.id) === String(id));
+  if (!song) return;
+  const newName = prompt("ಹೊಸ ಹಾಡಿನ ಹೆಸರು", song.name);
+  if (newName === null || !newName.trim()) return;
+  const newUrl = prompt("ಹೊಸ Audio / MEGA URL", song.url);
+  if (newUrl === null || !newUrl.trim()) return;
+  try {
+    if (song.id !== "default-mega-track") {
+      if (!window.db || !window.updateDoc || !window.doc) throw new Error("Firebase ಸಂಪರ್ಕವಾಗಿಲ್ಲ.");
+      await window.updateDoc(window.doc(window.db, "posts", song.id), { name: newName.trim(), url: newUrl.trim() });
+    }
+    song.name = newName.trim(); song.url = newUrl.trim();
+    render();
+  } catch (err) { alert("Edit ಉಳಿಸಲಾಗಲಿಲ್ಲ: " + err.message); console.error(err); }
+}
+
+async function loadSongs() {
+  try {
+    if (!window.db || !window.getDocs || !window.collection) return;
+    const snapshot = await window.getDocs(window.collection(window.db, "posts"));
+    songs = snapshot.docs.map(item => {
+      const data = item.data();
+      return { id: item.id, name: data.name || "ಹೆಸರಿಲ್ಲದ ಆಡಿಯೋ", type: data.type || "Audio", url: data.url || "" };
+    });
+    // Ensure the MEGA link supplied for the first track is present in Firestore.
+    if (!songs.some(item => item.url === MEGA_DEFAULT_URL)) {
+      const ref = await window.addDoc(window.collection(window.db, "posts"), {
+        name: "ಸ್ವಾಮಿ ಪುರುಷೋತ್ತಮಾನಂದ ಪ್ರವಚನ - 1",
+        url: MEGA_DEFAULT_URL,
+        type: "Audio",
+        createdAt: new Date()
+      });
+      songs.unshift({ id: ref.id, name: "ಸ್ವಾಮಿ ಪುರುಷೋತ್ತಮಾನಂದ ಪ್ರವಚನ - 1", type: "Audio", url: MEGA_DEFAULT_URL });
+    }
+    render();
+    document.getElementById("status").textContent = " ಚಿನ್ವತ (ಸುನಿಲ್) ";
+  } catch (err) {
+    document.getElementById("status").textContent = "⚠️ Firebase ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ";
+    console.error("loadSongs error:", err);
+  }
+}
+
+// Track buttons use event delegation, avoiding broken inline URL quoting.
+document.getElementById("list").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+  if (action === "play") playSong(id);
+  if (action === "open") openSong(id);
+  if (action === "edit" && isAdmin) editSong(id);
+  if (action === "delete" && isAdmin) deleteSong(id);
+});
+document.getElementById("adminPanel").style.display = "none";
+render();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc }
+  from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey:  "AIzaSyACVCms0iow2G28SCRGGbdpnOhyWUyIJNI",
+  authDomain: "purushamani-36012.firebaseapp.com",
+  projectId: "purushamani-36012",
+  storageBucket: "purushamani-36012.firebasestorage.app",
+  messagingSenderId: "561669330417",
+  appId: "1:561669330417:web:2ccdf09946a6851e892050",
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+window.db = db;
+window.collection = collection;
+window.getDocs = getDocs;
+window.addDoc = addDoc;
+window.deleteDoc = deleteDoc;
+window.doc = doc;
+window.updateDoc = updateDoc;
+document.getElementById("status").textContent = "✅ Firebase Connected";
+window.loadSongs?.();
+</script>
+</body>
+</html>
