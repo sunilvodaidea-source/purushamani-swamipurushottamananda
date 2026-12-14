@@ -233,6 +233,14 @@ render();
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+ import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
 import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, updateDoc }
   from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 const firebaseConfig = {
@@ -244,6 +252,9 @@ const firebaseConfig = {
   appId: "1:561669330417:web:2ccdf09946a6851e892050",
 };
 const app = initializeApp(firebaseConfig);
+ const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+const ADMIN_UID = "oL151HsTG5fUCo6fvZVk7MSq7Wg2";
 const db = getFirestore(app);
 window.db = db;
 window.collection = collection;
